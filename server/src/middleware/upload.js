@@ -1,18 +1,18 @@
 const multer = require('multer');
 
-// Configure Multer
 const upload = multer({
-  // Store uploaded image temporarily in memory
+  // Store uploaded files in memory 
   storage: multer.memoryStorage(),
-  // file upload size limit: 5mb
+  // Set the maximum file size to 5 MB
   limits: {
     fileSize: 5 * 1024 * 1024
   },
-  // filter to allow only image files 
-  // MIME type: jpeg, png, webp, gif, svg
-  fileFilter: (req, file, callback) => {
-    const isImage = file.mimetype.startsWith("image/");
 
+  // Only allow files with an image MIME type: jpeg, png, webp, gif, svg
+  fileFilter: (req, file, callback) => {
+    const isImage = file.mimetype.startsWith('image/');
+
+    // Accept image files and reject all other file types
     callback(null, isImage);
   }
 });
