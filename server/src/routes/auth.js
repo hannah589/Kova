@@ -10,9 +10,7 @@ const validate = require("../middleware/validate");
 const { registerSchema, loginSchema } = require("../validation/authValidation");
 
 router.post("/register", validate(registerSchema), AuthController.createUser);
-
 router.post("/login", validate(loginSchema), AuthController.loginUser);
-
 router.get("/users", auth, admin, AuthController.getAllUsers);
 
 module.exports = router;
