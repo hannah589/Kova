@@ -1,0 +1,52 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 48px;
+  }
+
+  .leftColumn {
+    grid-column: span 5;
+  }
+
+  .rightColumn {
+    grid-column: span 7;
+  }
+
+  .imgContainer {
+    height: 100%;
+    min-height: 480px;
+  }
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.54px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: -1.45px;
+  line-height: 1.04;
+  margin-bottom: 24px;
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 42ch;
+  margin-bottom: 32px;
+}

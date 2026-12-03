@@ -1,0 +1,162 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 68px;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-hairline);
+  color: inherit;
+}
+
+.inner {
+  height: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brandZone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -8px;
+  color: var(--text-primary);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+}
+
+.menuToggle:hover {
+  background-color: var(--bg-surface);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 36px;
+  position: absolute;
+  left: 50%;
+  /*to center nav right in the middle*/
+  transform: translateX(-50%);
+}
+
+.navLink,
+.active {
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: border-bottom 300ms ease;
+}
+
+.navLink:hover, .active {
+  border-bottom-color: var(--accent-hover);
+}
+
+/* Actions */
+.action {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.action button,
+.action a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color 200ms var(--ease-settle);
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cart {
+  position: relative;
+  gap: 6px;
+}
+
+.cart span {
+  font-size: 12px;
+}
+
+@media (max-width: 767px) {
+  .action {
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+.backdrop {
+  position: fixed;
+  top: 104px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  background: rgba(22, 21, 19, 0.28);
+}
+
+.mobileNav {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  padding: 8px 24px 16px;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.mobileNavItem {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.mobileNavItem:first-child {
+  border-top: 0;
+}
+
+.mobileNavItem:hover {
+  color: var(--accent-hover);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding: 0 40px;
+  }
+  .menuToggle {
+    display: none;
+  }
+  .desktopNav {
+    display: flex;
+  }
+  .mobileBackdrop {
+    display: none;
+  }
+}
