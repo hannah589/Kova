@@ -6,7 +6,7 @@ import { auth, googleProvider } from "../config/firebase";
 // can only use in the frontend. everything else is set up in the backend for security
 import { signInWithPopup } from "firebase/auth";
 import Button from "../components/common/Button";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import authAPI from "../api/authAPI";
 
 function SignIn() {
@@ -18,7 +18,7 @@ function SignIn() {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-    errors: {}
+    errors: {},
   });
 
   const { email, password } = formData;
@@ -51,11 +51,11 @@ function SignIn() {
       } else {
         navigate("/profile");
       }
-      console.log("User logged-in - SignIn.jsx")
+      console.log("User logged-in - SignIn.jsx");
     } catch (err) {
-        setFormData({
+      setFormData({
         ...formData,
-        errors: "Invalid email or password."
+        errors: "Invalid email or password.",
       });
 
       console.log(err);
@@ -115,9 +115,7 @@ function SignIn() {
 
             <div>
               {formData.errors.login && (
-                <p className="error-message">
-                  {formData.errors.login}
-                </p>
+                <p className="error-message">{formData.errors.login}</p>
               )}
             </div>
 

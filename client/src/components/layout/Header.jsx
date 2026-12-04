@@ -1,10 +1,16 @@
-import { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { Menu, ShoppingBag, Search, Heart, CircleUserRound, X } from 'lucide-react';
-import { useAuth } from '../../contexts/AuthContext';
-import { useCartStore } from '../../store/useCartStore';
-import PromoBanner from '../features/PromoBanner';
-import styles from './Header.module.css';
+import { useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import {
+  Menu,
+  ShoppingBag,
+  Search,
+  Heart,
+  CircleUserRound,
+  X,
+import { useAuth } from "../../context/AuthContext";
+import { useCartStore } from "../../store/useCartStore";
+import PromoBanner from "../features/PromoBanner";
+import styles from "./Header.module.css";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,25 +19,22 @@ function Header() {
   const navigate = useNavigate();
 
   const cartItems = useCartStore((state) => state.cartItems);
-  const totalItems = cartItems.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
+  const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   const navItems = [
-    { label: 'Womens', to: '/shop/womens' },
-    { label: 'Mens', to: '/shop/mens' },
-    { label: 'Sale', to: '/shop/sale' },
+    { label: "Womens", to: "/shop/womens" },
+    { label: "Mens", to: "/shop/mens" },
+    { label: "Sale", to: "/shop/sale" },
   ];
 
   function handleLogout() {
     logout();
-    navigate('/');
-  };
+    navigate("/");
+  }
 
   function handleSearch() {
-    console.log('Search button');
-  };
+    console.log("Search button");
+  }
 
   return (
     <>
@@ -58,10 +61,7 @@ function Header() {
             </NavLink>
           </div>
 
-          <nav
-            aria-label="Primary navigation"
-            className={styles.desktopNav}
-          >
+          <nav aria-label="Primary navigation" className={styles.desktopNav}>
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -76,12 +76,8 @@ function Header() {
           </nav>
 
           <div className={styles.action}>
-            <button
-              type="button"
-              onClick={handleSearch}
-              aria-label="Search"
-            >
-              <Search/>
+            <button type="button" onClick={handleSearch} aria-label="Search">
+              <Search />
             </button>
 
             {user ? (
@@ -94,9 +90,7 @@ function Header() {
                   Logout
                 </button>
 
-                {isAdmin && (
-                  <NavLink to="/admin">Admin</NavLink>
-                )}
+                {isAdmin && <NavLink to="/admin">Admin</NavLink>}
               </>
             ) : (
               <NavLink to="/signin" aria-label="Sign in">
@@ -120,10 +114,7 @@ function Header() {
         </div>
 
         {menuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className={styles.mobileNav}
-          >
+          <nav aria-label="Mobile navigation" className={styles.mobileNav}>
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -143,10 +134,7 @@ function Header() {
       </header>
 
       {menuOpen && (
-        <div
-          className={styles.backdrop}
-          onClick={() => setMenuOpen(false)}
-        />
+        <div className={styles.backdrop} onClick={() => setMenuOpen(false)} />
       )}
     </>
   );

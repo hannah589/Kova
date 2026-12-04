@@ -1,16 +1,15 @@
 import { Outlet, Navigate, useLocation } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 //import { toast } from 'sonner';
-
 
 function ProtectedRoute() {
   //useLocation: returns the location where the user previous came from
   const { user } = useAuth();
   const location = useLocation();
 
-
-  return (
-    user ? <Outlet /> : 
+  return user ? (
+    <Outlet />
+  ) : (
     <Navigate
       to="/signin"
       state={{

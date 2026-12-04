@@ -9,7 +9,7 @@ import { isValidPassword } from "../utils/validation";
 //components
 import Button from "../components/common/Button";
 import { toast } from "sonner";
-import { useAuth } from "../contexts/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import authAPI from "../api/authAPI";
 
 function SignUp() {
@@ -86,7 +86,12 @@ function SignUp() {
       const response = await axios.post('/auth/register', formData);
       */
 
-      const response = await authAPI.register({ firstName, lastName, email, password });
+      const response = await authAPI.register({
+        firstName,
+        lastName,
+        email,
+        password,
+      });
       console.log(response.data);
 
       //save user and jwt in auth context

@@ -34,13 +34,12 @@ app.use((req, res, next) => {
 });
 app.use(apiErrorHandler);
 
+// Export Express app for Vercel
+module.exports = app;
+
 // Start server locally
 if (require.main === module) {
   app.listen(config.port, () => {
-    console.log(`Server running on port ${config.port}`);
+    console.log(`Server is running on port ${config.port}`);
   });
 }
-
-// Export app for Vercel
-module.exports = app;
-

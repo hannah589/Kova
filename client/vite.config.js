@@ -9,11 +9,11 @@ export default defineConfig({
     react(),
   ],
   server: {
-    // CLIENT SIDE PORT
+    // CLIENT SIDE 
     port: 3000,
 
     proxy: { 
-      // SERVER SIDE PORT PROXY
+      // SERVER SIDE
       // Proxy API requests from Vite to Express
       // fetch("http://localhost:4000/api/auth/login") turns into fetch("/api/auth/login")
       '/api': {
