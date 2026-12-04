@@ -8,8 +8,10 @@
 # Dependencies
 **/node_modules/
 **/jspm_packages/
-**/bower_components/ # Bower dependency directory (https://bower.io/)
-**/web_modules/ # Snowpack dependency directory (https://snowpack.dev/)
+# Bower dependency directory (https://bower.io/)
+**/bower_components/ 
+# Snowpack dependency directory (https://snowpack.dev/)
+**/web_modules/ 
 
 # Build files
 **/dist/
@@ -136,7 +138,8 @@ $RECYCLE.BIN/
 **/*.db-journal
 
 # Binary & Compiled Files
-**/build/Release/ # Compiled binary addons (https://nodejs.org/api/addons.html)
+# Compiled binary addons (https://nodejs.org/api/addons.html)
+**/build/Release/ 
 **/*.o
 **/*.so
 **/*.dll
