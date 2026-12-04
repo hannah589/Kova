@@ -6,7 +6,9 @@ const { getFirestore } = require("firebase-admin/firestore");
 const config = require("./config");
 
 // Load service account credentials
-const serviceAccountKey = require(config.firebase.serviceAccountKey)
+const serviceAccountKey = process.env.FIREBASE_SERVICE_ACCOUNT
+  ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT) 
+  : require(config.firebase.serviceAccountKey)
 
 // Initialize Firebase Admin with service account credentials (Load settings, before starting the server)
 initializeApp({
