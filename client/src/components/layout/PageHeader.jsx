@@ -5,7 +5,7 @@ function PageHeader({ title, description, link }) {
     <header className="page-header">
       <div>
         <h1>{title}</h1>
-        {description && <p>{description}</p>}
+        <p>{description}</p>
       </div>
 
       {link && (

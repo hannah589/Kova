@@ -27,6 +27,8 @@ module.exports = {
                 size,
                 color,
                 stock,
+                salesCount,
+                isFeatured,
             } = req.body;
             
             console.log("Request body:", req.body);
@@ -77,6 +79,9 @@ module.exports = {
                 stock: stock,
                 price: Number(price),
                 salePrice: salePrice ? Number(salePrice) : null,
+                // set salesCount default to 0 fro newProducts
+                salesCount: 0,
+                isFeatured: Boolean(isFeatured),
                 createdAt: FieldValue.serverTimestamp(),
             };
 

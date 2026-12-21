@@ -24,6 +24,27 @@
 **/.output/
 **/.vercel/output/
 
+# Local configuration overrides
+**/*.local
+
+# Editor & IDE directories and files
+**/.idea/
+**/.vscode/*
+!**/.vscode/extensions.json
+**/.vscode-test/
+
+# Operating System Files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
 # Logs
 **/logs/
 **/*.log
@@ -53,9 +74,6 @@ lerna-debug.log*
 **/.pnp.*
 **/.yarn/cache/
 **/.yarn/unplugged/
-
-# Local configuration overrides
-**/*.local
 
 # Credential and private key files
 **/*credentials*.json
@@ -88,24 +106,6 @@ lerna-debug.log*
 **/.tern-port
 **/.lock-wscript
 **/.nyc_output
-
-# Editor & IDE directories and files
-**/.idea/
-**/.vscode/*
-!**/.vscode/extensions.json
-**/.vscode-test/
-
-# Operating System Files
-.DS_Store
-**/.DS_Store
-Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
 # Output of 'npm pack'
 **/*.tgz

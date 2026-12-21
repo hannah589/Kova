@@ -22,6 +22,8 @@ function ProductTable({ data, onEdit, onDelete }) {
             <th>Size</th>
             <th>Color</th>
             <th>Stock</th>
+            <th>Sales Count</th>
+            <th>Featured</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -56,6 +58,9 @@ function ProductTable({ data, onEdit, onDelete }) {
               <td>{item.size || '—'}</td>
               <td>{item.color || '—'}</td>
               <td>{item.stock}</td>
+              <td>{item.salesCount || '—'}</td>
+              // eslint-disable-next-line no-constant-binary-expression
+              <td>{item.isFeatured ? 'Yes' : 'No'}</td>
               <td className={styles.textRight}>
                 <button onClick={() => onEdit(item)} className={styles.actionBtnEdit}>
                   Edit

@@ -1,5 +1,4 @@
 // Client, server side set-up
-// if use restore db configurations
 // import Firebase functions: 
 import {
   collection, // reference to collection/table
@@ -95,7 +94,7 @@ export async function deleteProduct(productId) {
   }    
 }
 
-// DECREASE STOCK?
+// DECREASE STOCK
 // productId = which document to update.
 // quantityPurchased = how much to subtract from stock.
 export async function decrementStock(productId, quantityPurchased) {

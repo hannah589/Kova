@@ -1,12 +1,6 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import {
-  Menu,
-  ShoppingBag,
-  Search,
-  Heart,
-  CircleUserRound,
-  X,
+import { Menu, ShoppingBag, Search, Heart, CircleUserRound, X, } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useCartStore } from "../../store/useCartStore";
 import PromoBanner from "../features/PromoBanner";

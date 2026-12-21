@@ -23,6 +23,6 @@ export function setHeaderToken() {
 
 // run function to check the user has a token or attach token to header when API loads
 setHeaderToken();
-//still call this function after login and logout, so the header stay in sync  with the user state
+// still call this function after login and logout, so the header stay in sync with the user state
 
 export default api;
