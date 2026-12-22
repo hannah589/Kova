@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { auth, googleProvider } from "../config/firebase";
 // import auth method from firebase, google pop-up/redirect
 import { signInWithPopup } from "firebase/auth";
-import { isValidPassword } from "../utils/validation";
 //import { useAuthStore } from "../store/useAuthStore";
 //components
 import Button from "../components/common/Button";
@@ -57,12 +56,6 @@ function SignUp() {
 
     //create an empty object to store validation errors
     const errors = {};
-
-    //validate password
-    if (!isValidPassword(password)) {
-      errors.password =
-        "Password must be 8–60 characters and include uppercase, lowercase, number and special character.";
-    }
 
     // Check passwords match
     if (password !== confirmPassword) {
