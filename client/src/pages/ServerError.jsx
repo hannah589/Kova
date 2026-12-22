@@ -1,8 +1,11 @@
+import styles from './NotFound.module.css'
+
 function ServerError() {
   return (
-    <div>
-      <h1>500 | Internal Server Error</h1>
-      <p>Sorry, something went wrong on our end. Please try again later.</p>
+    <div className={styles.errorPage}>
+      <h2>500 | Internal Server Error</h2>
+      <p>The server encountered an unexpected error and was unable to complete your request </p>
+      <p>Please go back and try again.</p>
     </div>
   )
 }

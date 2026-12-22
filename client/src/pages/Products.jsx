@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import productAPI from "../api/productAPI";
 import Container from "../components/common/Container";
 import ProductCard from "../components/features/ProductCard";
+import styles from './Products.module.css'
 
 function Products() {
   const navigate = useNavigate();
@@ -89,12 +90,6 @@ function Products() {
   let sortedProducts = [...filteredProducts];
 
   switch (sortBy) {
-    case "featured":
-      sortedProducts = filteredProducts
-        .filter((product) => product.isFeatured === true)
-        .sort((a, b) => a.featuredOrder - b.featuredOrder);
-      break;
-  
     case "new-in":
       sortedProducts.sort(
         (a, b) =>
@@ -140,9 +135,9 @@ function Products() {
         <div className="headerSection">
         <h2>{heading}</h2>
         <div className="flex justify-between">
-          <button>FILTER</button>
+          <button>Filter</button>
 
-          <div>
+          <div className={styles.sortDropdown}>
             <label htmlFor="sort-select">Sort by: 
             </label>
             <select
@@ -150,7 +145,6 @@ function Products() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
             >
-              <option value="featured">Featured</option>
               <option value="new-in">New In</option>
               <option value="best-selling">Best Selling</option>
               <option value="name-asc">Name (A–Z)</option>

@@ -7,7 +7,7 @@ function NotFound() {
   const location = useLocation();
 
   return (
-    <div className={styles.notFound}>
+    <div className={styles.errorPage}>
       <h2>404 | Page Not Found</h2>
       <p>
         The page <code>{location.pathname}</code> could not be found.

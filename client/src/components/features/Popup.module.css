@@ -1,0 +1,104 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+}
+
+.popup {
+  position: relative;
+  display: grid;
+  width: 90%;
+  max-width: 450px;
+  background: white;
+  overflow: hidden;
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--bg-surface);
+  border: none;
+  border-radius: var(--radius-sharp);
+  color: var(--text-primary);
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.closeButton:hover svg {
+  stroke-width: 1.5;
+}
+
+.imgContainer {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.textContext {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 32px;
+  text-align: center;
+}
+
+.textContext h2 {
+  margin-bottom: 12px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.textContext p {
+  margin-bottom: 24px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.textContext form {
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+}
+
+.input:focus {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+.disclaimer {
+  font-size: 9px;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
