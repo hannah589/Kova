@@ -23,7 +23,7 @@ function Popup() {
 
     // Detect when user is about to leave
     function handleMouseLeave(e) {
-      // Only trigger when mouse leaves through the top 
+      // Only trigger when mouse leaves through the top
       if (e.clientY <= 0) {
         setIsOpen(true);
 
@@ -76,7 +76,7 @@ function Popup() {
 
         <div className={styles.textContext}>
           <h2 id="popup-title">10% off your first order</h2>
-          <p>Sign up to receive 10% off your first purchase and be the first to hear about new arrivals, exclusive offers and more.</p>
+          <p>Sign up to receive 10% off your first purchase and get early access to new arrivals and exclusive offers.</p>
 
           <form onSubmit={handleSubscribe}>
             <div className={styles.form}>
@@ -102,10 +102,9 @@ function Popup() {
           </form>
 
           <p className={styles.disclaimer}>
-            By subscribing, you agree to receive marketing emails
-            from Kova. You can unsubscribe at any time. Your information will be handled in accordance with our
-            Privacy Policy.
-            *10% off applies to orders with a minimum spend of $150.
+            By signing up, you consent to receiving marketing emails from Kova.
+            We respect your privacy; your information will not be shared.
+            *10% off applies to $150 min spend.
           </p>
         </div>
       </div>
