@@ -2,7 +2,7 @@ import axios from "axios";
 
 // create custom Axios instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000/api"
 });
 
 // attach JWT authentication token to requests, to identify auth users

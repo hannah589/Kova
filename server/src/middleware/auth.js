@@ -24,7 +24,7 @@ function login(req, res, next) {
 		);
 	
 		// Attach decoded user data to the request
-		req.user = decoded
+		req.user = decoded;
 
 		next();
 	} catch (error) {
