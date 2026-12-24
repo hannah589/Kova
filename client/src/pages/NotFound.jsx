@@ -9,9 +9,7 @@ function NotFound() {
   return (
     <div className={styles.errorPage}>
       <h2>404 | Page Not Found</h2>
-      <p>
-        The page <code>{location.pathname}</code> could not be found.
-      </p>
+      <p>The page <code>{location.pathname}</code> could not be found.</p>
       <Link to="/shop" className={styles.a}><Button>Continue shopping</Button></Link>
     </div>
   )
