@@ -7,7 +7,7 @@ const app = express();
 
 const testRoute = require("./routes/test");
 //const authRoutes = require("./routes/auth");
-//const productsRoutes = require("./routes/products");
+const productsRoutes = require("./routes/products");
 
 // Middleware
 const corsOptions = require("./middleware/corsOptions")
@@ -30,7 +30,7 @@ app.get("/api", (req, res) => {
 // Routes
 app.use("/api", testRoute);
 //app.use("/api/auth", authRoutes);
-//app.use("/api/products", productsRoutes);
+app.use("/api/products", productsRoutes);
 
 // Error handling
 app.use((req, res, next) => {
