@@ -2,7 +2,7 @@ import axios from "axios";
 
 // create custom Axios instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000/api"
+  baseURL: import.meta.env.VITE_API_URL || "/api"
 });
 
 // attach JWT authentication token to requests, to identify auth users
@@ -16,7 +16,7 @@ export function setHeaderToken() {
   if (token) {
     api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
   } else {
-    // no token exists, remove the token
+    // no token exists, remove token
     delete api.defaults.headers.common["Authorization"];
   }
 }
