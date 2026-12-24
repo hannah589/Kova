@@ -2,6 +2,11 @@
 const { initializeApp, cert } = require("firebase-admin");
 const { getFirestore } = require("firebase-admin/firestore");
 
+// Load Firebase service account credentials
+if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
+throw new Error("FIREBASE_SERVICE_ACCOUNT environment variable is missing");
+}
+
 // Import config to access the service account credentials path
 const config = require("./config");
 
@@ -18,4 +23,4 @@ initializeApp({
 // Get Firestore database instance
 const db = getFirestore();
 
-module.exports = { db }
+module.exports = { db };
