@@ -1,6 +1,7 @@
 const config = require("../config/config")
 
-const whitelist = config.corsAllowedOptions;
+// filter out false values / remove missing whitelist variables
+const whitelist = config.corsAllowedOptions.filter(Boolean);
 console.log(whitelist);
 
 // Secure node/express apps by allowing or blocking cross origin HTTP requests.
@@ -25,7 +26,5 @@ const corsOptions = {
   // Successful preflight response status: 200: allow, 403: deny access 
   optionsSuccessStatus: 200, 
 };
-
-module.exports = corsOptions;
 
 module.exports = corsOptions;
