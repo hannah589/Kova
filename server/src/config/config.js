@@ -28,7 +28,6 @@ module.exports = {
     process.env.CORS_WHITELIST_1,
     // domain
     process.env.CORS_WHITELIST_2,
+    process.env.CORS_WHITELIST_3,
   ]
 }
-
-
