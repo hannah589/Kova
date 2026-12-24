@@ -27,8 +27,8 @@ app.get("/api", (req, res) => {
   res.json({ message: "KOVA server working" });
 });
 
-app.get("/api/products", (req, res) => {
-  res.json({ message: "Products endpoint working" });
+app.get("/api/auth", (req, res) => {
+  res.json({ message: "auth endpoint working" });
 });
 
 // Routes
