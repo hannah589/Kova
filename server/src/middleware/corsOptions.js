@@ -2,7 +2,7 @@ const config = require("../config/config")
 
 // filter out false values / remove missing whitelist variables
 const whitelist = config.corsAllowedOptions.filter(Boolean);
-console.log(whitelist);
+console.log("Allowed origins:", whitelist);
 
 // Secure node/express apps by allowing or blocking cross origin HTTP requests.
 // Origins: the source of a request

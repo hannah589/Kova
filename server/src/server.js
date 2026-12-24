@@ -16,7 +16,9 @@ const apiErrorHandler = require("./middleware/apiErrorHandler");
 const ApiError = require("./utils/ApiError");
 
 app.use(helmet());
-app.use(cors(corsOptions))
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
+
 app.use(terminalLogger);
 app.use(fileLogger);
 
