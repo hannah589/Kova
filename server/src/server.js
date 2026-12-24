@@ -5,7 +5,7 @@ const cors = require("cors");
 
 const app = express();
 
-//const testRoute = require("./routes/test");
+const testRoute = require("./routes/test");
 //const authRoutes = require("./routes/auth");
 //const productsRoutes = require("./routes/products");
 
@@ -28,7 +28,7 @@ app.get("/api", (req, res) => {
 });
 
 // Routes
-//app.use("/api", testRoute);
+app.use("/api", testRoute);
 //app.use("/api/auth", authRoutes);
 //app.use("/api/products", productsRoutes);
 
