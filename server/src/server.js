@@ -23,6 +23,10 @@ app.use(fileLogger);
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true }));
 
+app.get("/api", (req, res) => {
+  res.json({ message: "KOVA server working" });
+});
+
 // Routes
 //app.use("/api", testRoute);
 //app.use("/api/auth", authRoutes);
