@@ -140,6 +140,7 @@ module.exports = {
             return res.status(200).json(products);
 
         } catch (error) {
+            console.error("Get all products error:", error);
             return internalError(error, res);
         }
     },
