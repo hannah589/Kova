@@ -2,7 +2,6 @@ import { useState } from "react"
 import { Link } from 'react-router-dom'
 import Button from '../common/Button'
 import styles from "./Footer.module.css";
-import { LuPackage, LuShoppingBag, LuRotateCcw} from 'react-icons/lu';
 
 function Footer() {
 
@@ -14,22 +13,6 @@ function Footer() {
 
   return (
     <>
-      <div className={styles.banner}>
-        <div className={styles.label}>
-          <LuPackage />
-          <p>Free Shipping on Order over $100</p>
-        </div>
-        <div className={styles.label}>
-          <LuShoppingBag />
-          <p>Delivery and Click & Collect Options</p>
-        </div>
-        <div className={styles.label}>
-          <LuRotateCcw />
-          <p>14 Days Return</p>
-        </div>
-      </div>
-      
-
       <footer className={styles.footer}>
         <div className={styles.inner}>
           <div>
