@@ -1,6 +1,6 @@
 const config = require("../config/config")
 
-// filter out truthy values and remove missing whitelist variables
+// filter out false values / remove missing whitelist variables
 const whitelist = config.corsAllowedOptions.filter(Boolean);
 console.log(whitelist);
 
