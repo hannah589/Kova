@@ -1,17 +1,21 @@
-const { initializeApp, cert, getApps } = require("firebase-admin/app");
+// Import Firebase Admin SDK to connect to Firebase
+const { initializeApp, cert } = require("firebase-admin");
 const { getFirestore } = require("firebase-admin/firestore");
 
-const serviceAccountKey = JSON.parse(
-  process.env.FIREBASE_SERVICE_ACCOUNT
-);
+// Import config to access the service account credentials path
+const config = require("./config");
 
-// Prevent duplicate initialisation
-const app = getApps().length
-  ? getApps()[0]
-  : initializeApp({
-      credential: cert(serviceAccountKey),
-    });
+// Load service account credentials
+const serviceAccountKey = process.env.FIREBASE_SERVICE_ACCOUNT
+  ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT) 
+  : require(config.firebase.serviceAccountKey)
 
-const db = getFirestore(app);
+// Initialize Firebase Admin with service account credentials (Load settings, before starting the server)
+initializeApp({
+  credential: cert(serviceAccountKey)
+});
 
-module.exports = { db };
+// Get Firestore database instance
+const db = getFirestore();
+
+module.exports = { db }
